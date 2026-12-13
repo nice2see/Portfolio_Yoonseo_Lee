@@ -54,7 +54,7 @@ html{scroll-padding-top:1.75rem}.sens{color:#c2f2e7;display:inline-block;margin-
         <h2 id="my-work-title">직접 수행한 일</h2>
         <ul>
           <li>서울대 아르곤 실측 자료에서 <strong>발광선 9개를 피팅</strong>하고, 총 2,808건 중 검토가 필요한 118건을 확인했습니다.</li>
-          <li>한 번에 관측 방향 하나를 가리고 세 모델을 비교해, 이 방전의 신호 예측에는 <strong>반경 대칭 모델</strong>을 선택했습니다.</li>
+          <li>한 번에 관측 방향 하나를 가리고 세 모델을 비교해, 이 방전의 네 방향 평균 오차를 기준으로 <strong>반경 대칭 모델</strong>을 선택했습니다.</li>
           <li><strong>발광선 비율 분류기</strong>를 만들고, 같은 합성 신호의 밝기만 바꿔 다섯 모델의 오경보를 비교했습니다.</li>
         </ul>
         <p class="role-use"><b>공정 모니터링 활용</b> 경보가 울렸을 때 전체 밝기와 발광선 비율을 함께 보면 광학계와 공정 조건 중 어디를 먼저 점검할지 판단할 수 있습니다.</p>
@@ -100,7 +100,7 @@ html{scroll-padding-top:1.75rem}.sens{color:#c2f2e7;display:inline-block;margin-
       <p class="eyebrow">02 / PlasmaSense · 합성 대조 시험</p>
       <h2 id="fdc-title">광량만 바뀌어도 <br>공정 경보가 울릴까?</h2>
       <p>정상 합성 신호 300건에서 모든 파장과 시선의 밝기만 10% 높였습니다. 발광선 8개의 상대적인 밝기를 보는 분류기와 전체 밝기에도 반응하는 탐지기의 오경보를 비교했습니다.</p>
-      <a class="textlink" href="drift-models-ko.html#gain-title">다섯 모델의 광량 대조 시험 보기<span aria-hidden="true"> →</span></a><br><a class="subtle" href="lab-ko.html?preset=drift#lab">OES 실험실에서 합성 신호와 경보 비교하기</a>
+      <a class="textlink" href="drift-models-ko.html#gain-title">다섯 모델의 광량 대조 시험 보기<span aria-hidden="true"> →</span></a><br><a class="subtle" href="lab-ko.html?preset=drift#lab">OES 실험실에서 합성 신호와 경보 비교하기</a><br><a class="subtle" href="drift-models-ko.html#workload">교란 빈도를 바꿔 신호 1만 건당 경보 수 보기</a>
     </div>
     <div class="audit">
       <table><caption>광량을 바꾸기 전후의 오경보 건수</caption>
@@ -115,13 +115,13 @@ html{scroll-padding-top:1.75rem}.sens{color:#c2f2e7;display:inline-block;margin-
  <h2 id="n2-title">오경보가 줄면 더 좋은 경보일까?</h2>
  <p>질소 공정 가스에 공기를 주입한 공개 데이터로 경보 기준을 비교했습니다. 새 세션에서 정상 라벨이 붙은 초기 512프레임으로 기준을 다시 정하자 평균 오경보율이 <strong>50.00%에서 13.56%</strong>로 낮아졌습니다.</p>
  <p class="decision"><b>자동 보류 규칙을 채택하지 않은 이유</b>보류 규칙을 추가하면 오경보는 더 줄지만, 놓치는 누설 프레임이 많아집니다. 이 규칙은 경보를 끄는 대신 추가 검토가 필요한 구간을 표시하는 데 활용할 수 있습니다.</p>
- <a class="textlink" href="brief-ko.html#policy-cal">세 가지 경보 정책의 판단 근거 보기 <span aria-hidden="true">→</span></a>
+ <a class="textlink" href="brief-ko.html#policy-cal">세 가지 경보 정책의 판단 근거 보기 <span aria-hidden="true">→</span></a><br><a class="subtle" href="coverage-ko.html">판정을 보류하면 전체 누설 탐지율은 어떻게 달라질까?</a>
  </div>
  <div class="chart"><fieldset class="policy"><legend>같은 후속 프레임에서 정책 비교</legend><input type="radio" class="vis pick-0" id="p-transferred" name="policy" aria-controls="out-transferred"><label for="p-transferred">기준 이전</label><input type="radio" class="vis pick-1" id="p-calibrated" name="policy" aria-controls="out-calibrated" checked><label for="p-calibrated">정상 기준 보정</label><input type="radio" class="vis pick-2" id="p-guard" name="policy" aria-controls="out-guard"><label for="p-guard">보류 규칙 추가</label><div class="p-result view-0" id="out-transferred"><h3>다른 세션의 기준을 그대로 적용</h3><dl class="bars"><div><dt>정상 오경보율</dt><dd><strong>50.00%</strong><span aria-hidden="true" class="scale"><i style="width:50.00%"></i></span></dd></div><div><dt>누설 라벨 재현율</dt><dd><strong>61.09%</strong><span aria-hidden="true" class="scale"><i style="width:61.09%"></i></span></dd></div></dl><p>정상 프레임의 절반에 경보가 울렸습니다. 세션이 바뀌면 점수의 순위가 비슷해도 같은 문턱값을 쓰기 어렵습니다.</p></div><div class="p-result view-1" id="out-calibrated"><h3>정상으로 확인된 512프레임으로 보정</h3><dl class="bars"><div><dt>정상 오경보율</dt><dd><strong>13.56%</strong><span aria-hidden="true" class="scale"><i style="width:13.56%"></i></span></dd></div><div><dt>누설 라벨 재현율</dt><dd><strong>99.39%</strong><span aria-hidden="true" class="scale"><i style="width:99.39%"></i></span></dd></div></dl><p>같은 후속 프레임에서 평균 오경보율이 50.00%에서 13.56%로 낮아졌습니다. 세션 A에는 여전히 33.22%의 오경보가 남았습니다.</p></div><div class="p-result view-2" id="out-guard"><h3>보정 후 3% 보류 규칙 적용</h3><dl class="bars"><div><dt>정상 오경보율</dt><dd><strong>9.97%</strong><span aria-hidden="true" class="scale"><i style="width:9.97%"></i></span></dd></div><div><dt>누설 라벨 재현율</dt><dd><strong>52.56%</strong><span aria-hidden="true" class="scale"><i style="width:52.56%"></i></span></dd></div></dl><p>누설 라벨 프레임의 46.83%가 보류됐습니다. 오경보는 더 줄었지만 전체 재현율도 52.56%로 떨어졌습니다.</p></div></fieldset>
  <p class="p-note">후속 37,814프레임 · 세션 역할 조합 6개의 평균. 보류한 누설 프레임도 미탐으로 계산했습니다.</p></div>
 </section>
 <section class="extra wrap" aria-labelledby="more-title"><h2 id="more-title">분석을 더 살펴보려면</h2>
-<div class="more"><a href="methods-ko.html"><span>검증 방법과 참고 문헌</span>피팅부터 모델 선택까지</a><a href="lab-ko.html"><span>OES 실험실</span>교란과 잡음별 경보 비교</a><a href="secom-ko.html#review-audit"><span>별도 사례 · SECOM</span>한정된 검사량에서의 불량 선별</a></div></section>
+<div class="more"><a href="sensitivity.html#linecheck"><span>발광선 교차 점검</span>밀도 추정에 쓰지 않은 두 선쌍</a><a href="drift-models-ko.html#spectral-tilt"><span>파장별 감도 시험</span>공통 밝기를 제거한 뒤 남는 변화</a><a href="literature-ko.html"><span>연구 문헌과 데이터</span>저자·파장·분석 주제별 검색</a><a href="methods-ko.html"><span>검증 방법</span>피팅부터 모델 선택까지</a><a href="lab-ko.html"><span>OES 실험실</span>교란과 잡음별 경보 비교</a><a href="secom-ko.html#review-audit"><span>별도 사례 · SECOM</span>한정된 검사량에서의 불량 선별</a></div></section>
 </main>
 <footer class="wrap" id="contact"><div><b lang="en">Yoonseo Lee</b><span>맨체스터대학교 화학공학 BEng · 2027년 7월 졸업 예정</span></div><a href="mailto:Yoonseo.lee@student.manchester.ac.uk">Yoonseo.lee@student.manchester.ac.uk</a></footer>
 </body></html>

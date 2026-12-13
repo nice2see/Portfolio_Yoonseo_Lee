@@ -56,29 +56,33 @@ html{scroll-padding-top:1.75rem}.sens{color:#c2f2e7;display:inline-block;margin-
 <p>검토 표시는 727.29 nm에서 76건, 겹친 두 선에서 42건 나왔습니다. 방향별 검증에서는 표시가 붙은 결과도 포함했습니다.</p>
 <h3>방향 하나를 통째로 제외한 이유</h3><p>연구실의 기존 단층 재구성 코드를 사용했습니다. 한 방향의 78개 신호를 먼저 떼어 놓고, 나머지 세 방향에서만 평활화 강도를 선택했습니다. 네 방향을 번갈아 가려 예측 오차를 구한 뒤, 방향별 오차를 같은 비중으로 평균했습니다.</p>
 <div class="side"><strong>평균 상대오차 8.24%의 의미</strong><p>750.38 nm에서 가려 둔 관측 벡터와 예측 벡터의 차이를 관측 벡터의 크기로 나눠 계산했습니다. 개별 픽셀의 온도 오차와는 다른 지표입니다.</p></div>
-<h3>어디에서 온도를 보고할지 결정한 기준</h3><p>같은 상부준위를 공유하는 아르곤 발광선 쌍의 세기비로 준안정준위 밀도를 추정하고, 축약 입자수지와 맥스웰 전자 에너지 분포를 이용해 전자 온도를 계산했습니다. 기준 가정에서 챔버 안 749개 픽셀 중 412개가 선별 조건을 통과했습니다. 해당 영역의 중앙값은 2.176 eV였습니다.</p>
+<h3>어디에서 온도를 보고할지 결정한 기준</h3><p>두 발광선이 같은 상부준위에서 출발하면 세기비를 취할 때 그 준위의 밀도는 소거됩니다. 706.72/738.40 nm와 763.51/800.62 nm의 세기비를 함께 맞춰 준안정준위 1s₅와 공명준위 1s₄의 밀도를 추정했습니다. <a href="literature-ko.html#a01">Schulze의 선비와 탈출계수</a>를 적용한 단계입니다.</p>
+<p>이후 네 발광선의 세기가 모두 양수이고 밀도 추정이 경계에 걸리지 않으며 온도 수지식의 해를 구할 수 있는 픽셀을 선별했습니다.  기준 가정에서 챔버 안 749개 픽셀 중 412개가 선별 조건을 통과했습니다. 해당 영역의 중앙값은 2.176 eV였습니다.</p>
 <p>유효 흡수 길이를 0.45 m에서 0.225 m로 줄이면 2.611 eV, 0.90 m로 늘리면 1.871 eV였습니다. 각 조건에서 추정 가능한 영역이 달라지므로 공통 픽셀의 변화도 따로 비교했습니다. 전자 밀도는 중심부를 기준으로 정규화한 상대 지표입니다.</p>
+<h3 id="inputs">논문에서 가져온 식과 바꾼 입력</h3>
+<p><a href="literature-ko.html#a02">Chouteau 등의 식 (8)</a>에서 준안정준위 생성과 손실을 같게 놓으면 양쪽의 전자 밀도가 소거됩니다. 맥스웰 분포를 가정하고 바닥상태에서 1s₅로 가는 생성률과 1s₅에서 열 개 2p 준위로 가는 손실률의 합을 맞춰 온도를 구했습니다.</p>
+<p>바닥상태의 직접 여기는 <a href="literature-ko.html#b01">LXCat BSR의 개별 준위 자료</a>에서 가져왔습니다. <a href="literature-ko.html#a04">Donnelly 그림 5</a>의 연쇄 전이까지 더한 과거 입력과 다릅니다. 단계 여기 열 개는 BSR로 기록된 별도 통합표를 사용했습니다. 이 열 개의 원자료 대조는 남아 있습니다.</p>
+<p>상대 전자 밀도는 논문의 식 (11)에 1s₅ 경유 여기 항을 더해 계산했습니다. 750.38 nm 발광 세기를 두 여기 경로의 기여로 나눈 뒤, 중심 반경 50 mm 이내 유효 픽셀의 중앙값을 1로 놓았습니다.</p>
+<div class="side"><strong>선쌍을 바꿔도 같은 밀도로 설명할 수 있을까?</strong><p>추정한 밀도를 고정하고 피팅에 쓰지 않은 두 세기비를 예측했습니다. <a href="sensitivity.html#linecheck">선쌍별 편차와 점검 순서 보기</a></p></div>
 <div class="out"><a href="ct-stage-ko.html">파장·방향별 결과</a><a href="sensitivity.html?lang=ko">온도 민감도 5개 조건</a></div></div></section>
 <section class="chapter" id="source"><div><p class="eyebrow">02 / 합성 광원</p><h2>빛이 난 위치를 찾을 수 있는가?</h2></div>
 <div><h3>정답 위치를 먼저 정한 합성 시험</h3><p>중심에서 75 mm 떨어진 곳에 가상의 광원을 놓고 잡음 없이 네 방향의 신호를 모두 사용했습니다. 광원 중심의 위치 오차는 자유 2차원 CT 8.45 mm, 반경 대칭 CT 75 mm였습니다. 반경 대칭 모델은 같은 반지름의 점을 같은 밝기로 추정하므로 각도에 따른 차이를 나타내기 어렵습니다.</p>
 <div class="side"><strong>위치 오차와 전체 영상 오차는 다릅니다.</strong><p>3분 데모의 29.23%는 별도의 무잡음 합성 시험에서 얻은 발광 분포 전체의 상대오차입니다. 광원 중심의 위치 오차와는 단위도 평가 대상도 다릅니다.</p></div>
-<div class="out"><a href="ct-phantom-ko.html">위치·잡음에 따른 지도 비교</a><a href="brief-ko.html#ct-base">3분 연구 데모</a></div></div></section>
+<div class="out"><a href="ct-phantom-ko.html">위치·잡음에 따른 지도 비교</a><a href="literature-ko.html#ct">단층 재구성 문헌</a><a href="brief-ko.html#ct-base">3분 연구 데모</a></div></div></section>
 <section class="chapter" id="alarm"><div><p class="eyebrow">03 / 경보 판단</p><h2>경보가 울리면 무엇을 먼저 확인할까?</h2></div>
 <div><h3>합성 Ar 신호: 밝기와 파장별 상대 변화</h3><p>실측 기준에서 전자 에너지, 전체 상대 밀도, 국소 상대 밀도를 따로 교란했습니다. 정상 사례의 모든 파장에 같은 배율을 곱하는 대조 시험에서는 모델과 경보 기준을 고정했습니다. 잡음 보정 PCA는 전체 밝기 변화에도 민감했고, 발광선 비율 분류기는 광량이 10% 늘어도 같은 12건에 경보를 냈습니다.</p>
 <p>전자 에너지와 밀도는 발광선의 밝기를 서로 다르게 바꿀 수 있습니다. 모든 선에서 공통 밝기를 제거하면 광학 감도 변화의 영향이 줄지만, 균일한 밀도 변화에 대한 정보도 줄어듭니다. 두 경보의 차이는 어떤 계측 항목을 먼저 점검할지 정하는 데 활용할 수 있습니다.</p>
-<div class="out"><a href="drift-models-ko.html#gain-title">다섯 탐지기 광량 대조</a><a href="lab-ko.html?preset=correlated#lab">상관 잡음 사례</a></div>
+<div class="out"><a href="drift-models-ko.html#gain-title">다섯 탐지기 광량 대조</a><a href="drift-models-ko.html#workload">교란 빈도별 경보 수</a><a href="literature-ko.html#v07">PCA의 잔차와 경보 점수</a><a href="lab-ko.html?preset=correlated#lab">상관 잡음 사례</a></div>
 <h3 style="margin-top:1.6rem">공개 N₂ 실측: 문턱값을 다른 세션에 적용</h3><p>질소 공정 가스에 공기를 주입해 얻은 별도 데이터의 세 세션에서 단일 채널 분류기를 평가했습니다. 순위 지표인 AUC가 높아도 정상 신호의 범위가 바뀌면 같은 문턱값에서 오경보가 늘어날 수 있습니다.</p>
 <p>정상 라벨을 활용한 사후 보정 전후를 같은 후속 프레임에서 비교했습니다. 새 세션에 그대로 적용한 문턱값의 평균 오경보율은 50.00%였고, 해당 세션의 초기 정상 512프레임을 사용해 보정한 경우는 13.56%였습니다. 추가 보류 규칙은 누설 라벨 프레임의 46.83%를 보류해 자동 억제에 사용하지 않았습니다.</p>
-<div class="out"><a href="brief-ko.html#policy-guard">정상 경보와 누설 미탐 비교</a></div>
+<div class="out"><a href="brief-ko.html#policy-guard">오경보와 누설 미탐 비교</a><a href="coverage-ko.html">보류한 프레임까지 비교</a></div>
 </div></section>
-<section class="chapter" id="refs"><div><p class="eyebrow">참고 문헌 / 공개 데이터</p><h2>분석에 사용한 근거</h2></div>
+<section class="chapter" id="refs"><div><p class="eyebrow">연구 문헌과 공개 데이터</p><h2>결과별로 근거 찾기</h2></div>
 <div><ul class="cite">
-<li><a href="https://doi.org/10.1088/0022-3727/41/6/065206">Schulze et al. (2008), J. Phys. D 41, 065206</a><span>공통 상부준위의 발광선 비와 빛의 재흡수를 고려한 탈출계수 접근법.</span></li>
-<li><a href="https://doi.org/10.1088/1361-6595/ad5d11">Chouteau et al. (2024), Plasma Sources Sci. Technol. 33, 075016</a><span>식 (8)의 준안정준위 수지와 식 (10), (11)의 상대 전자 밀도 해석.</span></li>
-<li><a href="https://doi.org/10.1088/0022-3727/45/4/045201">Boffard et al. (2012), J. Phys. D 45, 045201</a><span>오사카대의 419.8/420.1 nm 이중선 분석에 관한 참고 문헌. 서울대 측정의 파장 범위에는 이 선쌍이 포함되지 않습니다.</span></li>
-<li><a href="https://doi.org/10.1088/0022-3727/37/19/R01">Donnelly (2004), J. Phys. D 37, R217</a> · <a href="https://doi.org/10.1103/PhysRevA.61.012703">Dasgupta et al., Phys. Rev. A 61, 012703</a><span>기존 여기 단면적 입력을 대조하는 데 참고했습니다. 현재 온도 계산의 입력과 과거 문헌 곡선을 구분했습니다.</span></li>
-<li><a href="https://doi.org/10.17632/9gy9v3h4mp.1">Youngjun Yuk (2026), Mendeley Data v1</a><span>질소 공정 가스의 미세 누설 모사 실측 자료. CC BY 4.0. 세션 재배치, 정상 기준 보정 및 경보 보류 비교는 별도로 수행했습니다.</span></li>
-<li><a href="https://doi.org/10.24432/C54305">McCann &amp; Johnston (2008), UCI SECOM</a><span>반도체 제조 공정 측정값과 합격·불합격 데이터. CC BY 4.0. <a href="secom-ko.html">불량 우선검사 사례</a>에서 시간순으로 나눠 평가했습니다.</span></li>
-</ul></div></section>
+<li><a href="literature-ko.html#a03">오사카대의 이중선과 서울대의 선쌍</a><span>서울대 스펙트럼에도 419.8/420.1 nm 구간이 있습니다. 두 선의 간격은 그 부근의 표본 간격 0.289 nm에 가깝습니다. 두 봉우리를 안정적으로 분리하기 어려워 서울대 온도 계산에는 쓰지 않았습니다.</span></li>
+<li><a href="literature-ko.html#atomic">원자 데이터와 전이 확률</a><span>바닥상태의 직접 여기, 준안정준위의 단계 여기, 과거 문헌에서 다룬 연쇄 전이의 차이를 정리했습니다.</span></li>
+<li><a href="literature-ko.html#fdc">광학창과 식각 공정의 경보</a><span>파장별로 달라지는 광학 감도와 잡음, 공정 단계별 경보 기준을 다룬 연구입니다.</span></li>
+<li><a href="literature-ko.html#data">데이터 출처와 재분석 범위</a><span>LXCat BSR · Youngjun Yuk의 질소 실측 · McCann과 Johnston의 SECOM</span></li>
+</ul><div class="out"><a href="literature-ko.html">문헌 전체 검색 →</a></div></div></section>
 <div class="important actions"><a class="button" href="Yoonseo_Lee_Semiconductor_Highlights_KO.pdf">국문 포트폴리오 요약 <span>PDF · 2쪽</span></a><a class="textlink" href="memory-ko.html">국문 포트폴리오로 돌아가기</a></div></main>
 <footer class="wrap document" style="border-top:1px solid var(--line);margin-top:1.5rem"><b>Yoonseo Lee</b><a href="#main">맨 위로</a></footer></body></html>
